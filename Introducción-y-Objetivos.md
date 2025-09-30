@@ -1,9 +1,9 @@
-# Introducción
+## Introducción
 
 Quimpaquet S.A. se dedica al empaquetamiento y despacho de productos químicos. El proceso de clasificación de cajas de distintos tamaños (pequeñas, medianas y grandes) presentaba problemas de lentitud, errores humanos y falta de trazabilidad.
 El objetivo de este proyecto fue diseñar e implementar un sistema automatizado para clasificar cajas en una banda transportadora usando PLCs, sensores, actuadores y un HMI, mejorando la eficiencia operativa y la precisión del inventario.
 
-# Objetivos
+## Objetivos
 
 General: Automatizar el proceso de clasificación de cajas para optimizar la logística de Quimpaquet S.A.
 
