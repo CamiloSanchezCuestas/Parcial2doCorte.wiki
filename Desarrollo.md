@@ -23,6 +23,11 @@ Finalmente, se implementó un renglón de control de errores que evalúa combina
 <img width="1238" height="156" alt="3" src="https://github.com/user-attachments/assets/100a5164-d076-4905-b27d-70f9bca96e0f" />
 Figura 4: Renglón Ladder para el control de errores y activación de la alarma.
 
+Además del Ladder, se diseñó una animación en el módulo Visualization de CODESYS, donde se representaron la banda transportadora, los sensores, los actuadores y las luces piloto en tiempo real. Esta animación permitió validar visualmente la secuencia del proceso, mostrando cómo las cajas son detectadas y desviadas según su tamaño, al mismo tiempo que se controlaba el arranque, paro y estado de error.
+
+[Fotico del visualization :)]
+Figura 5: Animación del sistema en CODESYS Visualization.
+
 ## Implementación en OPENPLC:
 
 
