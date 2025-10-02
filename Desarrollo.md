@@ -3,6 +3,7 @@
 Para estructurar la lógica de este proyecto no se trabajó desde la intuición, sino a partir de una tabla de verdad. En esta tabla se relacionaron las condiciones de las entradas del sistema (botones de Start y Stop, señal de Error y sensores B1, B2 y B3) con las salidas correspondientes (motor, servos y luces piloto). Esta herramienta permitió definir de forma clara qué debía ocurrir en cada situación: por ejemplo, que al presionar Start, con Stop y Error inactivos, el motor arrancara la banda transportadora, o que la detección de una caja en B1 activara el Servo1 durante cinco segundos.
 
 ![Imagen de WhatsApp 2025-10-02 a las 17 08 55_dc14c1a4](https://github.com/user-attachments/assets/abd51bdf-a868-4c6e-aebb-7deba59dbe24)
+
 Figura 1: Tabla de verdad para la clasificación de cajas.
 
 La tabla se convirtió en la base para el desarrollo en CODESYS. Cada fila de la tabla se tradujo en renglones Ladder con contactos, bobinas y temporizadores. El primer bloque corresponde al arranque y paro seguro: el botón de Start energiza el motor y un relé interno mantiene el enclavamiento, mientras que Stop o Error abren el circuito y lo desactivan.
@@ -21,3 +22,13 @@ Finalmente, se implementó un renglón de control de errores que evalúa combina
 
 <img width="1238" height="156" alt="3" src="https://github.com/user-attachments/assets/100a5164-d076-4905-b27d-70f9bca96e0f" />
 Figura 4: Renglón Ladder para el control de errores y activación de la alarma.
+
+## Implementación en OPENPLC:
+
+
+## Montaje físico:
+
+### Maqueta:
+
+
+### Cableado físico:
