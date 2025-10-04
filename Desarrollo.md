@@ -30,6 +30,20 @@ Figura 5: Animación del sistema en CODESYS Visualization.
 
 ## Implementación en OPENPLC:
 
+Luego de validar la lógica en CODESYS, se realizó la implementación en OpenPLC para llevar la automatización al prototipo físico. El primer paso fue declarar las variables de entrada y salida, asignándoles direcciones dentro del PLC. En esta etapa se incluyeron los sensores de detección de cajas (B1, B2, B3) y las salidas hacia los actuadores y pilotos (P1, P2, P3).
+
+![OPEN2](https://github.com/user-attachments/assets/8996326c-0d12-4d1c-b882-48a9c9a8fb74)
+
+Figura 6: Definición de variables de entrada y salida en OpenPLC.
+
+Con las variables definidas, se trasladó la lógica previamente planteada en la tabla de verdad y en CODESYS hacia el entorno de OpenPLC. El diagrama Ladder mantiene la misma estructura de bloques: un primer renglón dedicado al arranque y paro seguro del motor mediante un relé interno, y las ramas siguientes encargadas de activar los servos según el sensor detectado.
+
+![OPEN1](https://github.com/user-attachments/assets/f6a20c36-9ed6-4d38-b139-e4b19fb3e1a1)
+Figura 7: Lógica Ladder implementada en OpenPLC para la clasificación de cajas.
+
+En este diseño, los sensores B1, B2 y B3 activan los temporizadores asociados (Temp1, Temp2 y Temp3), los cuales controlan la duración de cada servo en función del tamaño de la caja. La programación en OpenPLC también contempló la interacción con las salidas P1, P2 y P3, que actúan como condiciones adicionales de seguridad para validar la maniobra antes de accionar cada actuador.
+
+Finalmente, la implementación en OpenPLC permitió ejecutar la lógica directamente sobre el hardware del prototipo, leyendo sensores físicos y controlando los actuadores en tiempo real. De esta manera, se logró cerrar el ciclo completo de diseño: de la tabla de verdad a la simulación en CODESYS, y de allí a la validación práctica en OpenPLC.
 
 ## Montaje físico:
 
