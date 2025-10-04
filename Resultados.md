@@ -1,1 +1,5 @@
-Ese parcero disque Tin
+El desarrollo de este proyecto permitió integrar de forma práctica los conocimientos sobre automatización y control de procesos, aplicando herramientas como CODESYS y OpenPLC para diseñar, simular y validar un sistema funcional de clasificación de cajas. El trabajo inició con la elaboración de una tabla de verdad que sirvió como guía lógica para construir el programa Ladder, garantizando que cada condición de entrada tuviera una respuesta coherente en el sistema.
+
+El paso de la simulación al entorno físico demostró la importancia del diseño estructurado: la lógica funcionó igual en CODESYS que en OpenPLC, confirmando que la solución era robusta y reproducible. La maqueta y el cableado físico permitieron evidenciar el comportamiento real del sistema, validando que los sensores, servos y luces piloto respondieran correctamente ante cada evento.
+
+Este proyecto no solo cumplió con los objetivos de automatizar el proceso de clasificación, sino que también fortaleció habilidades clave del equipo, como el trabajo colaborativo, la documentación técnica y la resolución de problemas en entornos reales. La integración entre diseño digital y montaje físico representó un ejemplo claro de cómo la automatización puede transformar procesos industriales tradicionales en soluciones eficientes, seguras y completamente controladas.
