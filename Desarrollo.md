@@ -47,7 +47,14 @@ Finalmente, la implementación en OpenPLC permitió ejecutar la lógica directam
 
 ## Montaje físico:
 
-### Maqueta:
+Para materializar el sistema, se elaboró una maqueta de la cinta transportadora utilizando materiales sencillos y accesibles como madera, listones, palitos de paleta, cinta adhesiva y cartón negro. Estos elementos permitieron recrear la estructura básica de la banda transportadora, sobre la cual se simularon las condiciones del proceso real de clasificación de cajas. El diseño buscó mantener proporciones funcionales, asegurando que los sensores pudieran detectar correctamente el paso de los objetos y que los actuadores tuvieran espacio suficiente para ejecutar los desvíos.
 
+[Fotico de la maqueta]
+Figura 8: Maqueta finalizada de la banda transportadora.
 
-### Cableado físico:
+Una vez armada la maqueta, se procedió a la integración del cableado físico. Los sensores fueron conectados a las entradas digitales del PLC, mientras que los servomotores y pilotos luminosos se conectaron a las salidas mediante relevos y fuentes de alimentación adecuadas. Se cuidó que las conexiones estuvieran claramente identificadas y organizadas, con el fin de facilitar la validación y evitar interferencias. Además, se incluyeron los botones de Start y Stop junto con el cableado de seguridad, garantizando el control manual del proceso.
+
+Este montaje permitió unir la lógica desarrollada en CODESYS y OpenPLC con un entorno físico real, donde se pudo comprobar que las cajas simuladas en la maqueta eran clasificadas correctamente según el tamaño detectado. El prototipo, aunque construido con materiales básicos, resultó funcional para demostrar la automatización del proceso y permitió validar la solución planteada de manera tangible.
+
+[Fotico del final]
+Figura 9: Maqueta finalizada con cableado físico integrado para la simulación de la clasificación de cajas.
