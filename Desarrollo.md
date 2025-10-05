@@ -67,5 +67,7 @@ Una vez armada la maqueta, se procedió a la integración del cableado físico. 
 Este montaje permitió unir la lógica desarrollada en CODESYS y OpenPLC con un entorno físico real, donde se pudo comprobar que las cajas simuladas en la maqueta eran clasificadas correctamente según el tamaño detectado. El prototipo, aunque construido con materiales básicos, resultó funcional para demostrar la automatización del proceso y permitió validar la solución planteada de manera tangible.
 
 ***
-[Fotico del final]
+
+![Imagen de WhatsApp 2025-10-05 a las 11 44 25_87a42a07](https://github.com/user-attachments/assets/e43cf60d-af7a-4d16-a09b-90dcc588f7e3)
+
 Figura 9: Maqueta finalizada con cableado físico integrado para la simulación de la clasificación de cajas.
