@@ -49,7 +49,7 @@ Finalmente, la implementación en OpenPLC permitió ejecutar la lógica directam
 
 Para materializar el sistema, se elaboró una maqueta de la cinta transportadora utilizando materiales sencillos y accesibles como madera, listones, palitos de paleta, cinta adhesiva y cartón negro. Estos elementos permitieron recrear la estructura básica de la banda transportadora, sobre la cual se simularon las condiciones del proceso real de clasificación de cajas. El diseño buscó mantener proporciones funcionales, asegurando que los sensores pudieran detectar correctamente el paso de los objetos y que los actuadores tuvieran espacio suficiente para ejecutar los desvíos.
 
-[Fotico de la maqueta]
+![Maqueta](https://github.com/user-attachments/assets/452e61f7-fd2a-41b4-9594-10b0cab332fa)
 Figura 8: Maqueta finalizada de la banda transportadora.
 
 Una vez armada la maqueta, se procedió a la integración del cableado físico. Los sensores fueron conectados a las entradas digitales del PLC, mientras que los servomotores y pilotos luminosos se conectaron a las salidas mediante relevos y fuentes de alimentación adecuadas. Se cuidó que las conexiones estuvieran claramente identificadas y organizadas, con el fin de facilitar la validación y evitar interferencias. Además, se incluyeron los botones de Start y Stop junto con el cableado de seguridad, garantizando el control manual del proceso.
