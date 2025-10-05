@@ -9,5 +9,3 @@ Específicos:
 - Desarrollar un programa en Ladder con CODESYS y OpenPLC.
 - Diseñar un HMI que muestre en tiempo real el estado del sistema.
 - Construir un prototipo físico con sensores y actuadores que valide la solución.
-- Documentar el proceso en formato wiki con estándares de ingeniería.
-- Elaborar un video demostrativo del prototipo en funcionamiento.
