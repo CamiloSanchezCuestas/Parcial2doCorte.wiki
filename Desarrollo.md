@@ -1,36 +1,36 @@
 ## Diseño e Implementación en Codesys:
 
+### Tabla de Verdad:
+
 Para estructurar la lógica de este proyecto no se trabajó desde la intuición, sino a partir de una tabla de verdad. En esta tabla se relacionaron las condiciones de las entradas del sistema (botones de Start y Stop, señal de Error y sensores B1, B2 y B3) con las salidas correspondientes (motor, servos y luces piloto). Esta herramienta permitió definir de forma clara qué debía ocurrir en cada situación: por ejemplo, que al presionar Start, con Stop y Error inactivos, el motor arrancara la banda transportadora, o que la detección de una caja en B1 activara el Servo1 durante cinco segundos.
 
 ![Imagen de WhatsApp 2025-10-02 a las 17 08 55_dc14c1a4](https://github.com/user-attachments/assets/abd51bdf-a868-4c6e-aebb-7deba59dbe24)
 
 Figura 1: Tabla de verdad para la clasificación de cajas.
 
+### Diagrama de renglones LADDER en CODESYS:
 
-La tabla se convirtió en la base para el desarrollo en CODESYS. Cada fila de la tabla se tradujo en renglones Ladder con contactos, bobinas y temporizadores. El primer bloque corresponde al arranque y paro seguro: el botón de Start energiza el motor y un relé interno mantiene el enclavamiento, mientras que Stop o Error abren el circuito y lo desactivan.
+El diseño en CODESYS se basó en la tabla de verdad previamente elaborada, en la que se definieron las condiciones de operación de cada sensor y actuador del sistema. A partir de esa base lógica se construyó el programa en lenguaje Ladder, organizando la secuencia en tres bloques principales: clasificación de cajas pequeñas, medianas y grandes, y una sección de control de errores.
 
-<img width="1275" height="466" alt="1" src="https://github.com/user-attachments/assets/befb4c80-9147-4112-adef-beb53861c9a1" />
-Figura 2: Bloque Ladder para arranque y paro del motor.
+En la primera parte se programó la lógica de clasificación de las cajas pequeñas. Al presionar Start y mantener inactivos los estados de Stop y Error, el relé principal activa el motor de la cinta transportadora. Cuando el sensor B1 detecta una caja pequeña, se activa un relé auxiliar y un temporizador TON que mantiene encendido el servo correspondiente durante 5 segundos, desviando la caja hacia su destino.
 
+<img width="1016" height="375" alt="241b3584-7b75-47f5-ab0e-93c3ba6e53c5" src="https://github.com/user-attachments/assets/2de14ccd-90e2-4647-ba3d-a63e87b794ba" />
+Figura 1: Lógica de clasificación de cajas pequeñas en CODESYS.
 
-En la parte de clasificación, los sensores B1, B2 y B3 habilitan secuencias distintas. Cuando B1 se activa, se dispara un temporizador TOF de 5 segundos, que mantiene operativo el Servo1 hasta completar el desvío. De forma similar, B2 acciona un TOF de 10 segundos para el Servo2, y B3 un TOF de 15 segundos para el Servo3. Cada servo tiene asociado un final de carrera (StopS1, StopS2, StopS3) que confirma la maniobra y libera el sistema para la siguiente detección.
+La segunda parte corresponde a la lógica de clasificación de cajas medianas y grandes. Las cajas medianas son detectadas por el sensor B2, y su temporizador principal (TON_0) mantiene el movimiento por 10 segundos antes de activar un segundo temporizador de 5 segundos (TON_3) para la desviación. Por su parte, las cajas grandes, identificadas por el sensor B3, avanzan durante 15 segundos antes de ser desviadas al final de la cinta. Este bloque incluye las condiciones de parada (StopS2 y StopS3) y los relés auxiliares que aseguran el orden de ejecución entre cada tamaño de caja.
 
-<img width="1280" height="492" alt="2" src="https://github.com/user-attachments/assets/8e0e8322-7d0c-4e42-a3c1-f5cb40960ac2" />
-Figura 3: Bloques Ladder para la detección de cajas y activación de servos con temporizadores.
+<img width="1161" height="401" alt="lad2" src="https://github.com/user-attachments/assets/55df0569-3327-4629-96f0-2ceee2969a6d" />
+Figura 2: Lógica de clasificación de cajas medianas y grandes en CODESYS.
 
+Finalmente, se programó un bloque de control de errores. Si los sensores envían una combinación de señales no válida (por ejemplo, activación simultánea de B1, B2 y B3), se activa la bobina de Error, que desenergiza el relé principal y detiene por completo el sistema. Esto evita daños en los actuadores y asegura una respuesta segura ante condiciones imprevistas.
 
-Los tiempos configurados en los temporizadores TOF (5s para Servo1, 10s para Servo2 y 15s para Servo3) no fueron valores arbitrarios, sino que se definieron con base en el comportamiento físico esperado del prototipo. Cada servo requiere un intervalo específico para completar el movimiento de desvío de la caja y regresar a su posición inicial sin interferir con el flujo de la banda transportadora. Los 5 segundos asignados al Servo1 son suficientes para desviar cajas pequeñas, mientras que el Servo2 y el Servo3, encargados de cajas medianas y grandes, requieren más tiempo de actuación para asegurar la maniobra completa. Estos tiempos fueron validados primero en simulación en CODESYS y luego ajustados en las pruebas del prototipo físico, garantizando que la lógica del Ladder representara fielmente las necesidades reales del proceso.
+<img width="886" height="181" alt="lad3" src="https://github.com/user-attachments/assets/658213ad-1ab4-461e-b27a-45b3c90fb9df" />
+Figura 3: Lógica de detección y manejo de errores en CODESYS.
 
-Finalmente, se implementó un renglón de control de errores que evalúa combinaciones inválidas de sensores y activa la bobina de Error. Esto apaga inmediatamente el motor y enciende el piloto de alarma H4, garantizando seguridad en caso de condiciones anómalas.
+Además de la programación en Ladder, se diseñó una interfaz de visualización en CODESYS Visualization que permitió observar el funcionamiento del sistema en tiempo real. En ella se representaron los botones de Start y Stop, los sensores B1, B2 y B3, los servomotores encargados de desviar las cajas y las luces piloto que indican el estado del sistema. Cada componente reacciona dinámicamente a las condiciones del programa: al presionar Start, la banda transportadora se activa y las cajas avanzan hasta que los sensores detectan su tamaño, momento en el cual se ejecutan los temporizadores y se activa el servo correspondiente. Esta visualización sirvió para verificar gráficamente la secuencia de operación, confirmar los tiempos de los temporizadores y garantizar que las transiciones entre cajas pequeñas, medianas y grandes fueran correctas.
 
-<img width="1238" height="156" alt="3" src="https://github.com/user-attachments/assets/100a5164-d076-4905-b27d-70f9bca96e0f" />
-Figura 4: Renglón Ladder para el control de errores y activación de la alarma.
-
-
-Además del Ladder, se diseñó una animación en el módulo Visualization de CODESYS, donde se representaron la banda transportadora, los sensores, los actuadores y las luces piloto en tiempo real. Esta animación permitió validar visualmente la secuencia del proceso, mostrando cómo las cajas son detectadas y desviadas según su tamaño, al mismo tiempo que se controlaba el arranque, paro y estado de error.
-
-![Imagen de WhatsApp 2025-10-04 a las 11 20 49_2da9dfb9](https://github.com/user-attachments/assets/424397d1-5295-41a7-bbc1-ad16a56f014f)
-Figura 5: Animación del sistema en CODESYS Visualization.
+<img width="1507" height="740" alt="lad4" src="https://github.com/user-attachments/assets/5989a4e2-d98c-4a3d-a822-720e7c905d49" />
+Figura 4: Animación del sistema en CODESYS Visualization.
 
 ***
 ## Implementación en OPENPLC:
