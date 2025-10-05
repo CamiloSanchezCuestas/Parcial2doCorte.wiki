@@ -4,7 +4,7 @@ Para estructurar la lógica de este proyecto no se trabajó desde la intuición,
 
 ![Imagen de WhatsApp 2025-10-02 a las 17 08 55_dc14c1a4](https://github.com/user-attachments/assets/abd51bdf-a868-4c6e-aebb-7deba59dbe24)
 
-Figura 1: Tabla de verdad para la clasificación de cajas.
+__Figura 1: Tabla de verdad para la clasificación de cajas.__
 
 
 La tabla se convirtió en la base para el desarrollo en CODESYS. Cada fila de la tabla se tradujo en renglones Ladder con contactos, bobinas y temporizadores. El primer bloque corresponde al arranque y paro seguro: el botón de Start energiza el motor y un relé interno mantiene el enclavamiento, mientras que Stop o Error abren el circuito y lo desactivan.
