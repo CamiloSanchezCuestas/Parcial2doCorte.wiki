@@ -29,6 +29,8 @@ Figura 3: Lógica de detección y manejo de errores en CODESYS.
 
 Además de la programación en Ladder, se diseñó una interfaz de visualización en CODESYS Visualization que permitió observar el funcionamiento del sistema en tiempo real. En ella se representaron los botones de Start y Stop, los sensores B1, B2 y B3, los servomotores encargados de desviar las cajas y las luces piloto que indican el estado del sistema. Cada componente reacciona dinámicamente a las condiciones del programa: al presionar Start, la banda transportadora se activa y las cajas avanzan hasta que los sensores detectan su tamaño, momento en el cual se ejecutan los temporizadores y se activa el servo correspondiente. Esta visualización sirvió para verificar gráficamente la secuencia de operación, confirmar los tiempos de los temporizadores y garantizar que las transiciones entre cajas pequeñas, medianas y grandes fueran correctas.
 
+Es importante aclarar que, aunque en la visualización los botones B1, B2 y B3 se implementaron como entradas manuales controladas por el usuario, en el montaje físico estas señales provienen de tres sensores reales ubicados a diferentes alturas sobre la banda transportadora. Cada sensor detecta un tipo de caja según su tamaño: el primero para las pequeñas, el segundo para las medianas y el tercero para las grandes. Esta diferencia se mantuvo solo en el entorno virtual por limitaciones del entorno de CODESYS, pero la lógica y el comportamiento del sistema reflejan fielmente la función que los sensores cumplen en el prototipo físico.
+
 <img width="1507" height="740" alt="lad4" src="https://github.com/user-attachments/assets/5989a4e2-d98c-4a3d-a822-720e7c905d49" />
 Figura 4: Animación del sistema en CODESYS Visualization.
 
