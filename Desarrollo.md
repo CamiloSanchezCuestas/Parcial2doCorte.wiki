@@ -4,7 +4,7 @@
 
 Para estructurar la lógica de este proyecto no se trabajó desde la intuición, sino a partir de una tabla de verdad. En esta tabla se relacionaron las condiciones de las entradas del sistema (botones de Start y Stop, señal de Error y sensores B1, B2 y B3) con las salidas correspondientes (motor, servos y luces piloto). Esta herramienta permitió definir de forma clara qué debía ocurrir en cada situación: por ejemplo, que al presionar Start, con Stop y Error inactivos, el motor arrancara la banda transportadora, o que la detección de una caja en B1 activara el Servo1 durante cinco segundos.
 
-![Imagen de WhatsApp 2025-10-02 a las 17 08 55_dc14c1a4](https://github.com/user-attachments/assets/abd51bdf-a868-4c6e-aebb-7deba59dbe24)
+![Tabla de verda](https://github.com/user-attachments/assets/650581aa-a2b9-4f7d-99b2-315b0dac7302)
 
 Figura 1: Tabla de verdad para la clasificación de cajas.
 
