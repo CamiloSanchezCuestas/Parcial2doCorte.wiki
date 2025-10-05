@@ -4,7 +4,7 @@ Para estructurar la lógica de este proyecto no se trabajó desde la intuición,
 
 ![Imagen de WhatsApp 2025-10-02 a las 17 08 55_dc14c1a4](https://github.com/user-attachments/assets/abd51bdf-a868-4c6e-aebb-7deba59dbe24)
 
-__Figura 1: Tabla de verdad para la clasificación de cajas.__
+Figura 1: Tabla de verdad para la clasificación de cajas.
 
 
 La tabla se convirtió en la base para el desarrollo en CODESYS. Cada fila de la tabla se tradujo en renglones Ladder con contactos, bobinas y temporizadores. El primer bloque corresponde al arranque y paro seguro: el botón de Start energiza el motor y un relé interno mantiene el enclavamiento, mientras que Stop o Error abren el circuito y lo desactivan.
@@ -32,7 +32,7 @@ Además del Ladder, se diseñó una animación en el módulo Visualization de CO
 ![Imagen de WhatsApp 2025-10-04 a las 11 20 49_2da9dfb9](https://github.com/user-attachments/assets/424397d1-5295-41a7-bbc1-ad16a56f014f)
 Figura 5: Animación del sistema en CODESYS Visualization.
 
-
+***
 ## Implementación en OPENPLC:
 
 Luego de validar la lógica en CODESYS, se realizó la implementación en OpenPLC para llevar la automatización al prototipo físico. El primer paso fue declarar las variables de entrada y salida, asignándoles direcciones dentro del PLC. En esta etapa se incluyeron los sensores de detección de cajas (B1, B2, B3) y las salidas hacia los actuadores y pilotos (P1, P2, P3).
@@ -52,10 +52,12 @@ En este diseño, los sensores B1, B2 y B3 activan los temporizadores asociados (
 
 Finalmente, la implementación en OpenPLC permitió ejecutar la lógica directamente sobre el hardware del prototipo, leyendo sensores físicos y controlando los actuadores en tiempo real. De esta manera, se logró cerrar el ciclo completo de diseño: de la tabla de verdad a la simulación en CODESYS, y de allí a la validación práctica en OpenPLC.
 
+***
 ## Montaje físico:
 
 Para materializar el sistema, se elaboró una maqueta de la cinta transportadora utilizando materiales sencillos y accesibles como madera, listones, palitos de paleta, cinta adhesiva y cartón negro. Estos elementos permitieron recrear la estructura básica de la banda transportadora, sobre la cual se simularon las condiciones del proceso real de clasificación de cajas. El diseño buscó mantener proporciones funcionales, asegurando que los sensores pudieran detectar correctamente el paso de los objetos y que los actuadores tuvieran espacio suficiente para ejecutar los desvíos.
 
+***
 ![Maqueta](https://github.com/user-attachments/assets/452e61f7-fd2a-41b4-9594-10b0cab332fa)
 Figura 8: Maqueta finalizada de la banda transportadora.
 
@@ -64,5 +66,6 @@ Una vez armada la maqueta, se procedió a la integración del cableado físico. 
 
 Este montaje permitió unir la lógica desarrollada en CODESYS y OpenPLC con un entorno físico real, donde se pudo comprobar que las cajas simuladas en la maqueta eran clasificadas correctamente según el tamaño detectado. El prototipo, aunque construido con materiales básicos, resultó funcional para demostrar la automatización del proceso y permitió validar la solución planteada de manera tangible.
 
+***
 [Fotico del final]
 Figura 9: Maqueta finalizada con cableado físico integrado para la simulación de la clasificación de cajas.
