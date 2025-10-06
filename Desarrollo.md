@@ -72,6 +72,6 @@ Este montaje permitió unir la lógica desarrollada en CODESYS y OpenPLC con un 
 
 ***
 
-![Imagen de WhatsApp 2025-10-05 a las 11 44 25_87a42a07](https://github.com/user-attachments/assets/e43cf60d-af7a-4d16-a09b-90dcc588f7e3)
+![maqueta](https://github.com/user-attachments/assets/53280ea4-b963-47ce-952f-8bafa9633ad9)
 
 Figura 9: Maqueta finalizada con cableado físico integrado para la simulación de la clasificación de cajas.
