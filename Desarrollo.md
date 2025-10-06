@@ -52,9 +52,15 @@ Con las variables definidas, se trasladó la lógica previamente planteada en la
 Figura 7: Lógica Ladder implementada en OpenPLC para la clasificación de cajas.
 
 
-En este diseño, los sensores B1, B2 y B3 activan los temporizadores asociados (Temp1, Temp2 y Temp3), los cuales controlan la duración de cada servo en función del tamaño de la caja. La programación en OpenPLC también contempló la interacción con las salidas P1, P2 y P3, que actúan como condiciones adicionales de seguridad para validar la maniobra antes de accionar cada actuador.
+En este diseño, los sensores B1, B2 y B3 activan los temporizadores asociados (Temp1, Temp2 y Temp3), los cuales controlan la duración de cada servo en función del tamaño de la caja. Es importante resaltar que los sensores están negados, por eso en el diagrama se observa que los contactos de B1, B2 y B3 aparecen con negación. Esta configuración garantiza que la señal se interprete de forma correcta en la lógica del PLC.
 
-Finalmente, la implementación en OpenPLC permitió ejecutar la lógica directamente sobre el hardware del prototipo, leyendo sensores físicos y controlando los actuadores en tiempo real. De esta manera, se logró cerrar el ciclo completo de diseño: de la tabla de verdad a la simulación en CODESYS, y de allí a la validación práctica en OpenPLC.
+Para manejar los tiempos de activación, se utilizaron temporizadores del tipo TOF (Timer Off Delay). La razón de esta elección es que el TOF permite detectar el flanco de voltaje y mantener la salida activa durante un tiempo determinado después de que la condición deja de cumplirse. Esto es clave en el sistema porque asegura que el servo se active solo el tiempo necesario para desviar la caja, evitando movimientos innecesarios o prolongados.
+
+La programación en OpenPLC también contempló la interacción con las salidas P1, P2 y P3, que actúan como condiciones adicionales de seguridad para validar la maniobra antes de accionar cada actuador. Estas variables funcionan como “bloqueos lógicos” para asegurar que el sistema responda únicamente a la condición correcta de cada tipo de caja, evitando errores si los sensores llegan a activarse de forma desordenada.
+
+Adicionalmente, se añadió un código de Arduino para complementar el trabajo del PLC, encargándose de controlar el conteo de las cajas y el movimiento de los servomotores. El programa en Arduino utiliza la librería Servo y la librería LiquidCrystal para manejar los motores y mostrar en pantalla el número de cajas pequeñas, medianas, grandes y el total procesado. De esta manera, se combinó el control lógico del PLC con la versatilidad del Arduino para manejar la interfaz y los actuadores.
+
+Finalmente, la implementación en OpenPLC permitió ejecutar la lógica directamente sobre el hardware del prototipo, leyendo sensores físicos y controlando los actuadores en tiempo real. De esta manera, se logró cerrar el ciclo completo de diseño: de la tabla de verdad a la simulación en CODESYS, y de allí a la validación práctica en OpenPLC y Arduino.
 
 ***
 ## Montaje físico:
