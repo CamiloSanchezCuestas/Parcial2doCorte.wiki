@@ -43,7 +43,7 @@ Acuerdos y compromisos:
 
 - Se confirma el avance en el diseño Ladder en OPENPLC y CODESYS.
 - Se ha iniciado la conexión física de sensores y actuadores.
-- Kevin ha avanzado en la documentación y wiki en GitHub.
+- Hay avance en la documentación y wiki en GitHub.
 - Se acuerda continuar con las pruebas del prototipo para garantizar la validación del sistema.
 
 #### Acta final – 5 de octubre de 2025
